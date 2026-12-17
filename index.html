@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080816" />
+  <meta name="description" content="An academic-satire browser game about surviving Reviewer #2, vanishing co-authors, and revisions that refuse to end." />
+  <title>Surviving Reviewer #2 — Co-authors Not Found: Error 404</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main id="app" class="app-shell">
+    <section id="intro-screen" class="screen intro-screen">
+      <div class="topbar intro-topbar">
+        <span class="brand-mark">R2//404</span>
+        <span class="satire-badge">ACADEMIC SATIRE · NO MANUSCRIPTS WERE HARMED</span>
+        <button class="icon-button" id="mute-intro" type="button" aria-label="Toggle sound">♫</button>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">A SINGLE-PLAYER MULTIPLAYER EXPERIENCE</p>
+          <h1>Surviving<br /><em>Reviewer #2</em></h1>
+          <p class="subtitle">Co-authors Not Found:<br /><span>Error 404</span></p>
+          <p class="intro-text">You are Nabin Pandey, undergraduate physics researcher. Your manuscript has returned with major revisions. Your co-authors have returned to the quantum realm.</p>
+          <div class="terminal intro-terminal" id="intro-terminal" aria-live="polite">
+            <span class="prompt">nabin@lab:~$</span> loading emotional support package...
+          </div>
+          <label class="name-entry" for="player-name">
+            <span>OPERATIVE NAME</span>
+            <input id="player-name" maxlength="22" placeholder="Nabin Pandey" autocomplete="name" />
+          </label>
+          <button class="primary-button start-button" id="start-game" type="button">OPEN REVIEWER COMMENTS <span>→</span></button>
+          <p class="tiny-note">Optimized for fellowship applications and Instagram Stories.</p>
+        </div>
+        <div class="hero-art" aria-label="Pixel art researcher facing a giant Reviewer 2 document">
+          <div class="glow-ring"></div>
+          <div class="paper-giant">
+            <div class="paper-top"><span>DECISION LETTER</span><i></i><i></i></div>
+            <div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line short"></div>
+            <p>Major Revisions</p>
+            <div class="red-comment">? validate entire universe</div>
+            <div class="paper-line"></div><div class="paper-line long"></div><div class="paper-line short"></div>
+          </div>
+          <svg class="pixel-hero" viewBox="0 0 230 230" role="img" aria-label="A pixel researcher holding coffee beside a laptop">
+            <g shape-rendering="crispEdges">
+              <path fill="#171928" d="M42 164h16v-52h15v-18h16v-13h53v13h14v18h16v52h16v17H42z"/>
+              <path fill="#0c0d1b" d="M58 181h114v15H58z"/>
+              <path fill="#3b2a53" d="M74 112h84v69H74z"/>
+              <path fill="#f3b39b" d="M84 108h64v42H84z"/>
+              <path fill="#202038" d="M76 94h80v18H76z"/>
+              <path fill="#202038" d="M90 80h52v14H90z"/>
+              <path fill="#d7f9ff" d="M94 119h10v10H94zm35 0h10v10h-10z"/>
+              <path fill="#8a4fff" d="M110 137h15v5h-15z"/>
+              <path fill="#ffdb8c" d="M58 146h22v29H58z"/>
+              <path fill="#ffdb8c" d="M152 145h22v30h-22z"/>
+              <path fill="#ff5ccf" d="M38 158h31v31H38z"/>
+              <path fill="#0e1020" d="M34 189h43v9H34z"/>
+              <path fill="#8af5ff" d="M132 164h40v12h-40z"/>
+              <path fill="#0b0d1c" d="M126 176h54v8h-54z"/>
+              <path fill="#ffef7a" d="M44 140h12v20H44z"/>
+            </g>
+          </svg>
+          <span class="pixel-label">NABIN.EXE</span>
+          <div class="coffee-steam steam-one"></div><div class="coffee-steam steam-two"></div>
+        </div>
+      </div>
+      <footer>Created by Nabin Pandey — because peer review wasn't painful enough.</footer>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
+      <header class="game-header">
+        <div class="brand-area"><span class="brand-mark">R2//404</span><span class="case-id">CASE: MAJOR_REVISIONS</span></div>
+        <div class="header-actions"><span class="run-count" id="round-label">ROUND 01 / 10</span><button class="icon-button" id="mute-game" type="button" aria-label="Toggle sound">♫</button></div>
+      </header>
+
+      <div class="hud-grid">
+        <div class="meter-card sanity-card"><div class="meter-title"><span>SANITY</span><b id="sanity-value">100%</b></div><div class="meter-track"><i id="sanity-bar"></i></div></div>
+        <div class="meter-card coffee-card"><div class="meter-title"><span>COFFEE</span><b id="coffee-value">02 cups</b></div><div class="coffee-pips" id="coffee-pips"></div></div>
+        <div class="meter-card revision-card"><div class="meter-title"><span>REVISION PROGRESS</span><b id="revision-value">0%</b></div><div class="meter-track"><i id="revision-bar"></i></div></div>
+        <div class="meter-card ego-card"><div class="meter-title"><span>ACADEMIC EGO</span><b id="ego-value">50%</b></div><div class="meter-track"><i id="ego-bar"></i></div></div>
+      </div>
+
+      <div class="status-strip">
+        <span><i class="status-dot coral"></i> CO-AUTHOR AVAILABILITY: <b>0%</b></span>
+        <span><i class="status-dot yellow"></i> SLEEP: <b>statistically insignificant (p &gt; 0.05)</b></span>
+        <span><i class="status-dot purple"></i> EMOTIONAL DAMAGE: <b id="damage-value">000</b></span>
+        <span><i class="status-dot cyan"></i> RESEARCH XP: <b id="xp-value">000</b></span>
+      </div>
+
+      <section class="arena">
+        <div class="arena-noise"></div>
+        <div class="boss-side">
+          <span class="boss-tag">CURRENT THREAT</span>
+          <div id="boss-avatar" class="boss-avatar reviewer-avatar">
+            <div class="reviewer-eye e1"></div><div class="reviewer-eye e2"></div><div class="reviewer-mouth"></div>
+            <div class="comment-burst">?</div>
+          </div>
+          <div class="boss-name" id="boss-name">REVIEWER #2</div>
+          <div class="boss-hp"><span>REVIEWER SATISFACTION</span><div class="boss-hp-track"><i id="boss-hp-bar"></i></div><b id="boss-hp-value">100 / 100</b></div>
+          <div class="attack-pulse"></div>
+        </div>
+
+        <article class="encounter-panel" id="encounter-panel">
+          <p class="encounter-label" id="encounter-label">INCOMING COMMENT #01</p>
+          <h2 id="encounter-title">“Please provide additional validation.”</h2>
+          <p id="encounter-copy">The reviewer would like you to validate your model using a dataset that has never existed, a control group from the future, and perhaps a small moon.</p>
+          <div class="choice-list" id="choice-list"></div>
+          <div class="consequence hidden" id="consequence"><span id="consequence-icon">✦</span><div><b id="consequence-title"></b><p id="consequence-copy"></p></div></div>
+        </article>
+      </section>
+
+      <section class="console-section">
+        <div class="console-head"><span>TERMINAL // LIVE DAMAGE REPORT</span><span class="blink">● recording trauma</span></div>
+        <div class="terminal game-terminal" id="game-terminal" aria-live="polite"></div>
+      </section>
+      <div class="achievement-toast hidden" id="achievement-toast"><span>ACHIEVEMENT UNLOCKED</span><b id="achievement-toast-name">Reviewer #2 Survivor</b></div>
+    </section>
+
+    <section id="ending-screen" class="screen ending-screen hidden">
+      <div class="topbar"><span class="brand-mark">R2//404</span><span class="satire-badge">ACADEMIC SATIRE · RESULTS MAY NOT REPLICATE</span></div>
+      <div class="ending-layout">
+        <div class="ending-copy">
+          <p class="eyebrow" id="ending-kicker">MISSION COMPLETE</p>
+          <h1 id="ending-title">Published.<br /><em>At what cost?</em></h1>
+          <p id="ending-summary" class="ending-summary"></p>
+          <div class="final-stats" id="final-stats"></div>
+          <div class="ending-actions"><button class="primary-button" id="view-card" type="button">GENERATE BRAG CARD <span>↗</span></button><button class="secondary-button" id="play-again" type="button">RUN IT BACK</button></div>
+        </div>
+        <div class="achievement-panel">
+          <p>RESEARCHER ACHIEVEMENTS</p>
+          <div id="achievement-list" class="achievement-list"></div>
+        </div>
+      </div>
+      <footer>Created by Nabin Pandey — because peer review wasn't painful enough.</footer>
+    </section>
+
+    <section id="card-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Achievement card">
+      <div class="modal-backdrop" id="modal-close-area"></div>
+      <div class="modal-card">
+        <button class="modal-close" id="close-card" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">CERTIFIED SURVIVOR CARD</p>
+        <canvas id="achievement-canvas" width="1080" height="1350" aria-label="Personalized achievement card preview"></canvas>
+        <div class="card-actions"><button class="primary-button" id="download-card" type="button">DOWNLOAD PNG</button><button class="secondary-button" id="share-card" type="button">SHARE SCORE</button></div>
+        <p class="share-status" id="share-status">Your future collaborators will never believe this.</p>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
