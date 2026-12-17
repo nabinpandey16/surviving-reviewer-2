@@ -201,7 +201,10 @@
   }
 
   function applyEffects(effects) {
-    ['sanity', 'revision', 'ego', 'damage', 'xp'].forEach((key) => { if (effects[key] !== undefined) state[key] = clamp(state[key] + effects[key]); });
+    ['sanity', 'revision', 'ego', 'damage', 'xp'].forEach((key) => {
+      if (effects[key] === undefined) return;
+      state[key] = key === 'xp' ? Math.max(0, Math.min(999, state[key] + effects[key])) : clamp(state[key] + effects[key]);
+    });
     if (effects.coffee !== undefined) state.coffee = clamp(state.coffee + effects.coffee, 0, 8);
     if (effects.hit !== undefined) state.reviewer = clamp(state.reviewer - effects.hit);
   }
@@ -224,8 +227,14 @@
       const disaster = disasters[Math.floor(Math.random() * disasters.length)];
       setTimeout(() => { applyEffects(disaster.effects); log(disaster.text, 'warning'); renderHUD(); playTone('bad'); }, 540);
     }
-    const isSecret = state.secret && state.index === encounters.length;
-    setTimeout(() => { state.index += 1; if (isSecret || state.index >= encounters.length) finishGame(); else renderEncounter(); }, 2100);
+    const wasSecretBoss = state.secret && state.index === encounters.length;
+    setTimeout(() => {
+      state.index += 1;
+      if (wasSecretBoss) finishGame();
+      else if (state.index >= encounters.length && state.secret) renderEncounter();
+      else if (state.index >= encounters.length) finishGame();
+      else renderEncounter();
+    }, 2100);
   }
 
   function finishGame() {
